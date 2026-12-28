@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALATRO FAN // Hub, Guías y Cartas</title>
+  <style>
+    :root {
+      --bg-dark: #111827;
+      --bg-card: #1f2937;
+      --accent-red: #ef4444;
+      --accent-blue: #3b82f6;
+      --accent-gold: #f59e0b;
+      --accent-green: #10b981;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-retro: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Efecto sutil de líneas retro */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      z-index: 50;
+    }
+
+    header {
+      background: rgba(17, 24, 39, 0.92);
+      border-bottom: 3px solid var(--accent-gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: 1.35rem;
+      color: var(--accent-gold);
+      text-shadow: 2px 2px 0 var(--accent-red);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      border-color: var(--accent-gold);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 2rem auto;
+      padding: 2rem 1.5rem;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(59, 130, 246, 0.16));
+      border: 2px solid var(--border-retro);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 1.25rem;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-retro);
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .chips {
+      color: var(--accent-blue);
+    }
+
+    .mult {
+      color: var(--accent-red);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border-retro);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-retro);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .card-box h3 {
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .card-box p, .card-box li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card-box ul, .card-box ol {
+      padding-left: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .card-box li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Filtros y galería de cartas */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-retro);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent-gold);
+      color: #111827;
+      border-color: var(--accent-gold);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .playing-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-retro);
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .playing-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-gold);
+    }
+
+    .card-visual {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff8e7;
+      color: #111827;
+      border: 2px solid #d1d5db;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.6rem;
+      margin-bottom: 0.65rem;
+      position: relative;
+    }
+
+    .card-visual.joker-style {
+      background: linear-gradient(160deg, #312e81, #7f1d1d);
+      color: #fef08a;
+      border-color: var(--accent-gold);
+    }
+
+    .card-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .suit-red {
+      color: #dc2626;
+    }
+
+    .suit-black {
+      color: #111827;
+    }
+
+    .card-corner {
+      font-weight: 900;
+      font-size: 1rem;
+      line-height: 1;
+      text-align: left;
+    }
+
+    .card-center {
+      font-size: 2.3rem;
+      font-weight: 900;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-retro);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">BALATRO FAN</a>
+      <nav>
+        <a href="#info">Info</a>
+        <a href="#tutoriales">Tutoriales</a>
+        <a href="#guias">Guías</a>
+        <a href="#cartas">Cartas</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="badge">Proyecto Fan • Edición Retro</span>
+    <h1>Todo sobre Balatro: Guías, Tutoriales y Cartas</h1>
+    <p>
+      Un espacio hecho por fans para entender cómo escalar puntajes, combinar comodines (*Jokers*)
+      y organizar tu colección de cartas en imagen.
+    </p>
+    <div class="score-pill">
+      <span class="chips">FICHAS</span> × <span class="mult">MULT</span> = PUNTAJE DE CIEGA
+    </div>
+  </section>
+
+  <main>
+    <section id="info">
+      <h2>¿Qué es Balatro?</h2>
+      <div class="grid-2">
+        <div class="card-box">
+          <h3>Mecánica central</h3>
+          <p>
+            Combiná manos de póker con modificadores, mejoras y *Jokers* para superar
+            ciegas pequeñas, ciegas grandes y ciegas jefe (*Boss Blinds*) a lo largo de varias apuestas (*Antes*).
+          </p>
+        </div>
+        <div class="card-box">
+          <h3>Economía y sinergias</h3>
+          <p>
+            Administrar tu dinero importa tanto como la mano que jugás: el interés, los sobres y
+            la sinergia entre *Jokers* suelen definir si una partida escala o se queda corta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tutoriales">
+      <h2>Tutoriales para empezar</h2>
+      <div class="grid-2">
+        <div class="card-box">
+          <h3>1. Tu primera partida paso a paso</h3>
+          <ol>
+            <li>Elegí una baraja inicial y revisá la *Boss Blind* del *Ante* actual.</li>
+            <li>Jugá manos sólidas al principio para ahorrar dinero y generar intereses.</li>
+            <li>Comprá *Jokers* que sumen **Fichas** y **Multiplicador (+Mult)** antes de buscar multiplicadores altos (xMult).</li>
+          </ol>
+        </div>
+        <div class="card-box">
+          <h3>2. Cómo sumar tus propias imágenes de cartas</h3>
+          <p>
+            Editá el arreglo <code>CARDS_DATA</code> dentro del <code>&lt;script&gt;</code> de este archivo
+            y apuntá <code>imgSrc</code> a tus archivos (por ejemplo, <code>assets/cards/as-picas.png</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guias">
+      <h2>Guías rápidas de estrategia</h2>
+      <div class="grid-2">
+        <div class="card-box">
+          <h3>Orden de los Jokers</h3>
+          <ul>
+            <li>Colocá primero los *Jokers* que dan <strong>+Fichas</strong> y <strong>+Mult</strong>.</li>
+            <li>Dejá para el final los que aplican <strong>xMult</strong> (multiplican el total) para aprovechar al máximo el puntaje acumulado.</li>
+          </ul>
+        </div>
+        <div class="card-box">
+          <h3>Preparación contra Boss Blinds</h3>
+          <ul>
+            <li>Leé la restricción de la *Boss Blind* antes de gastar todo tu dinero o descartar sin plan.</li>
+            <li>Si anula un palo o exige una sola mano, ajustá tus descartes y selección de cartas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="cartas">
+      <h2>Galería de cartas</h2>
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="picas">Picas (♠)</button>
+        <button class="filter-btn" data-filter="corazones">Corazones (♥)</button>
+        <button class="filter-btn" data-filter="treboles">Tréboles (♣)</button>
+        <button class="filter-btn" data-filter="diamantes">Diamantes (♦)</button>
+        <button class="filter-btn" data-filter="joker">Jokers</button>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    Página fan creada para aprendizaje y práctica en GitHub.
+  </footer>
+
+  <script>
+    // Podés agregar todas las cartas que quieras aquí y poner la ruta de cada imagen en "imgSrc".
+    // Si la imagen aún no existe en tu repo, se mostrará un diseño visual de respaldo automáticamente.
+    const CARDS_DATA = [
+      { id: "a-spades", name: "As de Picas", suit: "picas", symbol: "♠", rank: "A", colorClass: "suit-black", imgSrc: "assets/cards/a-spades.png", note: "11 fichas base" },
+      { id: "k-hearts", name: "Rey de Corazones", suit: "corazones", symbol: "♥", rank: "K", colorClass: "suit-red", imgSrc: "assets/cards/k-hearts.png", note: "10 fichas base" },
+      { id: "q-clubs", name: "Reina de Tréboles", suit: "treboles", symbol: "♣", rank: "Q", colorClass: "suit-black", imgSrc: "assets/cards/q-clubs.png", note: "10 fichas base" },
+      { id: "j-diamonds", name: "Jota de Diamantes", suit: "diamantes", symbol: "♦", rank: "J", colorClass: "suit
